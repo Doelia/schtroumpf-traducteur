@@ -1,0 +1,19 @@
+services:
+  schtroumpfizer:
+    image: doelia/schtroumpf-traducteur:main
+    environment:
+      VIRTUAL_HOST: schtroumpf-traducteur.doelia.fr
+      APP_ENV: prod
+    restart: always
+  spacy-api:
+    ports:
+      - 7654:80
+    image: doelia/spacy-api:main
+    environment:
+      VIRTUAL_HOST: spacy-api.doelia.fr
+    restart: always
+
+networks:
+  default:
+    name: http_public
+    external: true
